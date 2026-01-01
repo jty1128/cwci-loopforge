@@ -80,7 +80,7 @@ jobs:
         node-version: '22'
     - run: npm ci
       working-directory: e2e
-    - run: npx playwright install --with-deps chromium
+    - run: bash ../scripts/install-playwright-deps.sh npx playwright
       working-directory: e2e
     - name: Start clean local installation
       run: "bash scripts/dev.sh > /tmp/loopforge.log 2>&1 &\nfor attempt in $(seq 1 300); do\n  if curl -fsS http://127.0.0.1:8090/api/health;\
@@ -121,7 +121,7 @@ jobs:
         node-version: '22'
     - run: npm ci
       working-directory: e2e
-    - run: npx playwright install --with-deps chromium
+    - run: bash ../scripts/install-playwright-deps.sh npx playwright
       working-directory: e2e
     - name: Install the pinned release, or build it while that release is not published yet
       run: "pinned=$(sed -n 's/^ *image: \\${LOOPFORGE_IMAGE:-\\(.*\\)}$/\\1/p' compose.yaml)\nif docker manifest inspect \"$pinned\" > /dev/null\
